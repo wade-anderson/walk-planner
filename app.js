@@ -2,7 +2,7 @@
 const DB_NAME = 'WalkPlannerDB';
 const DB_VERSION = 1;
 const STORE_NAME = 'walks';
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.5.1';
 const SAFETY_WIND_MAX = 30; // Max safety wind speed in mph across full temperature range
 
 // --- State ---
@@ -193,7 +193,7 @@ async function initApp() {
 
 // --- Map Logic ---
 function initMap() {
-    // Default to a central location (London) until geolocation loads
+    // Default to a central location (London) until a walk or the user's location is shown
     map = L.map('map', {zoomControl: false}).setView([51.505, -0.09], 13);
     
     // Add Zoom control to bottom right so it doesn't clash with our UI
@@ -204,9 +204,8 @@ function initMap() {
         attribution: '© OpenStreetMap'
     }).addTo(map);
 
-    // Attempt to locate the user and pan the map to their position
-    map.locate({setView: true, maxZoom: 14});
-
+    // Location is only asked for when "Add New Walk" opens the map (see setupEventListeners),
+    // not on page load: the map isn't shown until then.
     map.on('locationerror', function(e) {
         console.warn('Geolocation access denied or failed. Using default fixed location.');
     });
