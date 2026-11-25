@@ -2,7 +2,7 @@
 const DB_NAME = 'WalkPlannerDB';
 const DB_VERSION = 1;
 const STORE_NAME = 'walks';
-const APP_VERSION = '1.5.1';
+const APP_VERSION = '1.5.2';
 const SAFETY_WIND_MAX = 30; // Max safety wind speed in mph across full temperature range
 
 // --- State ---

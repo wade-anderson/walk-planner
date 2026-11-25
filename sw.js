@@ -1,5 +1,5 @@
 // Commit: 7
-const CACHE_NAME = 'walk-planner-v1.5.1';
+const CACHE_NAME = 'walk-planner-v1.5.2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -23,13 +23,13 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Activate: Clean up old caches
+// Activate: Clean up old Walk Planner caches only (Cache Storage is shared across the origin)
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
+          if (cache.startsWith('walk-planner-') && cache !== CACHE_NAME) {
             console.log('SW: Clearing old cache', cache);
             return caches.delete(cache);
           }
