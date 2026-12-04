@@ -8,15 +8,15 @@ CLAUDE.md for routing, deploys and data). `README.md` covers the features;
 
 ## Branches
 
-- `server-conversion` is the deployed version (Compose builds whatever is checked out).
-- `main` is the original browser-only app.
+- `main` is the deployed version (`../caddy-config/scripts/deploy.py walk-planner` builds it from committed code).
+- Browser-only mode (no server) is still supported; see below.
 
 ## Two storage modes
 
 - **Server mode** (Docker / `npm start`): `server.js` injects `window.SERVER_STORAGE = true`
   into `index.html`, and `app.js` routes walks and settings through `api/walks` and
   `api/settings`, kept in `$DATA_DIR/data.json` (previous version in `data.prev.json`,
-  written atomically by rename). Live data: `../caddy-config/data/walk-planner/`.
+  written atomically by rename). Live data: `~/srv/home-site/data/walk-planner/` (the home server's live folder).
 - **Browser mode** (no flag: jest tests, opening `index.html` directly): IndexedDB and
   localStorage, as before. Keep both modes working.
 
