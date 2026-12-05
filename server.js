@@ -13,8 +13,9 @@ const DATA_PREV_FILE = path.join(DATA_DIR, 'data.prev.json');
 const ROOT_DIR = __dirname;
 const MAX_BODY = 1024 * 1024;
 
+// Loopback names are only allowed outside production (the image sets NODE_ENV=production).
 const ALLOWED_HOSTNAMES = new Set([
-    'localhost', '127.0.0.1', '[::1]',
+    ...(process.env.NODE_ENV === 'production' ? [] : ['localhost', '127.0.0.1', '[::1]']),
     ...(process.env.ALLOWED_HOSTS || '').split(',').map(h => h.trim().toLowerCase()).filter(Boolean)
 ]);
 
