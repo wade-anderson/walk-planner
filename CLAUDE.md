@@ -33,7 +33,9 @@ within Open-Meteo's free-use limits; don't loosen them without asking.
 - `server.js` has zero runtime dependencies (Node 22, `http` module). Keep it that way.
 - All URLs are relative, since the app runs under `/walks/`.
 - `ALLOWED_HOSTS` (comma-separated) lists the hostnames the app may be browsed at; other
-  `Host` headers are refused.
+  `Host` headers are refused. `localhost`, `127.0.0.1` and `[::1]` are added only outside
+  production: the image sets `NODE_ENV=production`, so the container refuses loopback names,
+  while `npm start` still serves `127.0.0.1:8080`.
 - The service worker never caches `/api/`. When `app.js`, `style.css` or `index.html`
   change, bump `CACHE_NAME` in `sw.js` so installed phones pick up the update.
 - `index.html` has a Content-Security-Policy; a new external source (CDN, API) must be
