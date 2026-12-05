@@ -51,4 +51,15 @@ npm start    # local server on 127.0.0.1:8080, data in ./data (gitignored)
 Test against a local server or the jest suite, never by sending writes to the live
 `/walks/` app.
 
-Deploy: `docker compose up -d --build walk-planner` in `../caddy-config`.
+Deploy: commit, then `scripts/deploy.py walk-planner` from `../caddy-config` (never
+`docker compose up`/`build` from a repo).
+
+## Every change: tests and docs
+
+This rule comes from `../caddy-config/CLAUDE.md` and applies to every repo the home site is
+deployed from. Follow it before committing any change.
+
+- **Tests:** write or update jest tests that cover the change, then run `npm test` and report
+  the result. Use a temp `DATA_DIR`, never live data.
+- **Docs:** update every doc the change affects in the same commit: this file, `README.md`,
+  and `../caddy-config`'s README.md/CLAUDE.md when routes, env or deploys change.
