@@ -377,4 +377,37 @@ describe('Walk Planner', () => {
             expect(stored.tempMin).toBe(75);
         });
     });
+
+    describe('Home button (home page app window)', () => {
+        const fs = require('fs');
+        const path = require('path');
+        const page = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+        const code = /<!-- Back-to-Home button[\s\S]*?<script>([\s\S]*?)<\/script>/.exec(page)[1];
+
+        // Runs the page's own snippet against a fresh copy of index.html.
+        const load = (standalone, flag) => {
+            const doc = new DOMParser().parseFromString(page.replace(/<script[\s\S]*?<\/script>/g, ''), 'text/html');
+            const store = { getItem: (k) => (flag && k === 'homeLauncher' ? '1' : null) };
+            new Function('document', 'matchMedia', 'sessionStorage', 'navigator', code)(
+                doc, () => ({ matches: standalone }), store, {});
+            return doc;
+        };
+
+        it('is the first item of the main header (top left)', () => {
+            const doc = load(true, true);
+            const header = doc.querySelector('.header-main');
+            const pill = doc.getElementById('home-launcher-back');
+            expect(header).not.toBeNull();
+            expect(header.firstElementChild).toBe(pill);
+            expect(pill.getAttribute('href')).toBe('/');
+            expect(pill.getAttribute('aria-label')).toBe('Back to Home');
+            const css = [...doc.head.querySelectorAll('style')].map(s => s.textContent).join('');
+            expect(css).not.toContain('position:fixed');
+        });
+
+        it('is not shown in a normal tab or without the home page flag', () => {
+            expect(load(false, true).getElementById('home-launcher-back')).toBeNull();
+            expect(load(true, false).getElementById('home-launcher-back')).toBeNull();
+        });
+    });
 });

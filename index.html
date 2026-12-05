@@ -182,16 +182,22 @@
 <!-- Back-to-Home button for the iPhone home-screen app. Only appears in the Home page's
      standalone window (index.html at / sets sessionStorage homeLauncher=1). Every app is mounted
      one level deep and Home is always the origin root, so href="/" is correct behind handle_path.
-     Identical in every app except the position rule. -->
+     Every app shows it at the top left, as the first item of the app's own header (TARGET), so it
+     never covers the page; only TARGET and EXTRA (CSS laying that header out around it) differ.
+     Without TARGET it is a fixed pill at the top left. -->
 <script>
 (function () {
+  var TARGET = '.header-main';
+  var EXTRA = '#home-launcher-back{margin-right:12px}#home-launcher-back+*{margin-right:auto}';
   try {
     var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     if (!standalone || sessionStorage.getItem('homeLauncher') !== '1' ||
         document.getElementById('home-launcher-back')) return;
   } catch (e) { return; }
+  var target = TARGET ? document.querySelector(TARGET) : null;
   var st = document.createElement('style');
-  st.textContent = '#home-launcher-back{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:calc(env(safe-area-inset-right) + 12px);z-index:2147483000;display:inline-flex;align-items:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:#1f2937;color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 8px rgba(0,0,0,.35);font:600 16px/1 system-ui,-apple-system,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}#home-launcher-back:active{background:#374151}#home-launcher-back:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}@media(max-width:768px){html.home-launcher .header-main{padding-right:104px}}@media print{#home-launcher-back{display:none!important}}';
+  st.textContent = '#home-launcher-back{display:inline-flex;align-items:center;align-self:flex-start;flex:none;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;background:#1f2937;color:#fff;border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 8px rgba(0,0,0,.35);font:600 16px/1 system-ui,-apple-system,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}#home-launcher-back:active{background:#374151}#home-launcher-back:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}@media print{#home-launcher-back{display:none!important}}' +
+    (target ? EXTRA : '#home-launcher-back{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 12px);z-index:2147483000}');
   document.head.appendChild(st);
   document.documentElement.classList.add('home-launcher');
   var a = document.createElement('a');
@@ -199,7 +205,8 @@
   a.href = '/';
   a.setAttribute('aria-label', 'Back to Home');
   a.textContent = '\u2039 Home';
-  document.body.insertBefore(a, document.body.firstChild);
+  var parent = target || document.body;
+  parent.insertBefore(a, parent.firstChild);
 })();
 </script>
 </body>

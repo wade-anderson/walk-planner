@@ -78,3 +78,4 @@ Style
     1. Export walks and settings.
     2. Import walks and settings.
     3. Delete all walks and settings.
+21. When opened from the home page's app window (standalone, with the home page's sessionStorage homeLauncher flag), show a "‹ Home" button linking to "/" at the top left, as the first item of the main header (main list only; the other views have their own back buttons). Never in a normal browser tab or in the Walk Planner app opened from its own icon.
